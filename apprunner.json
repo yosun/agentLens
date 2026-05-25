@@ -9,6 +9,9 @@
         "RuntimeEnvironmentVariables": {
           "DATABASE_URL": "postgres://placeholder"
         }
+      },
+      "AuthenticationConfiguration": {
+        "AccessRoleArn": "arn:aws:iam::351791602105:role/AppRunnerECRAccessRole"
       }
     },
     "AutoDeploymentsEnabled": true

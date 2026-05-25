@@ -123,12 +123,12 @@ cat <<EOF > apprunner.json
         "RuntimeEnvironmentVariables": {
           "DATABASE_URL": "${DB_URL:-postgres://placeholder}"
         }
-      },
-      "AuthenticationConfiguration": {
-        "AccessRoleArn": "$ROLE_ARN"
       }
     },
-    "AutoDeploymentsEnabled": true
+    "AutoDeploymentsEnabled": true,
+    "AuthenticationConfiguration": {
+      "AccessRoleArn": "$ROLE_ARN"
+    }
   },
   "InstanceConfiguration": {
     "Cpu": "1024",
