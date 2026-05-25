@@ -80,6 +80,36 @@ fi
 # 4. Deploy to AWS App Runner
 echo "🏃‍♂️ Deploying to AWS App Runner..."
 
+# Ensure ECR Access Role exists for App Runner
+ROLE_NAME="AppRunnerECRAccessRole"
+ROLE_ARN="arn:aws:iam::$ACCOUNT_ID:role/$ROLE_NAME"
+
+aws iam get-role --role-name $ROLE_NAME > /dev/null 2>&1 || {
+  echo "Creating IAM role $ROLE_NAME for ECR access..."
+  cat <<EOF > trust-policy.json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": [
+          "build.apprunner.amazonaws.com",
+          "tasks.apprunner.amazonaws.com"
+        ]
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+EOF
+  aws iam create-role --role-name $ROLE_NAME --assume-role-policy-document file://trust-policy.json
+  aws iam attach-role-policy --role-name $ROLE_NAME --policy-arn arn:aws:iam::aws:policy/service-role/AWSAppRunnerServicePolicyForECRAccess
+  rm trust-policy.json
+  echo "⏳ Waiting for IAM Role propagation..."
+  sleep 10
+}
+
 # Create a temporary JSON configuration for AppRunner
 cat <<EOF > apprunner.json
 {
@@ -93,6 +123,9 @@ cat <<EOF > apprunner.json
         "RuntimeEnvironmentVariables": {
           "DATABASE_URL": "${DB_URL:-postgres://placeholder}"
         }
+      },
+      "AuthenticationConfiguration": {
+        "AccessRoleArn": "$ROLE_ARN"
       }
     },
     "AutoDeploymentsEnabled": true

@@ -1,0 +1,20 @@
+{
+  "ServiceName": "agentlens-service",
+  "SourceConfiguration": {
+    "ImageRepository": {
+      "ImageIdentifier": "351791602105.dkr.ecr.us-east-1.amazonaws.com/agentlens-repo:latest",
+      "ImageRepositoryType": "ECR",
+      "ImageConfiguration": {
+        "Port": "3000",
+        "RuntimeEnvironmentVariables": {
+          "DATABASE_URL": "postgres://placeholder"
+        }
+      }
+    },
+    "AutoDeploymentsEnabled": true
+  },
+  "InstanceConfiguration": {
+    "Cpu": "1024",
+    "Memory": "2048"
+  }
+}

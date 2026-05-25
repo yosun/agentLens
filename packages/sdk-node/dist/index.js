@@ -37,5 +37,32 @@ class Run {
             })
         }).catch(err => console.error('[AgentLens] Trace Error:', err));
     }
+    logTool(params) {
+        fetch(`${this.host}/api/ingest`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                type: 'trace',
+                traceType: 'tool',
+                runId: this.id,
+                input: { tool: params.name, args: params.input },
+                output: params.output,
+                error: params.error,
+                latencyMs: params.latencyMs
+            })
+        }).catch(err => console.error('[AgentLens] Trace Error:', err));
+    }
+    logState(state) {
+        fetch(`${this.host}/api/ingest`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                type: 'trace',
+                traceType: 'state_transition',
+                runId: this.id,
+                input: state
+            })
+        }).catch(err => console.error('[AgentLens] Trace Error:', err));
+    }
 }
 exports.Run = Run;

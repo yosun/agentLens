@@ -11,7 +11,7 @@ export declare class Run {
     constructor(id: string, host: string);
     logLLMTrace(params: {
         model: string;
-        provider: string;
+        provider?: string;
         input: any;
         output?: any;
         error?: any;
@@ -20,5 +20,14 @@ export declare class Run {
             input: number;
             output: number;
         };
+        cost?: number;
     }): void;
+    logTool(params: {
+        name: string;
+        input: any;
+        output?: any;
+        error?: any;
+        latencyMs?: number;
+    }): void;
+    logState(state: any): void;
 }

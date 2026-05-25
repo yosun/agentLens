@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, integer, jsonb } from 'drizzle-orm/pg-core';
+import { pgTable, text, timestamp, integer, jsonb, index, doublePrecision } from 'drizzle-orm/pg-core';
 export const runs = pgTable('runs', {
     id: text('id').primaryKey(),
     agentName: text('agent_name').notNull(),
@@ -16,5 +16,10 @@ export const traces = pgTable('traces', {
     error: text('error'),
     latencyMs: integer('latency_ms'),
     timestamp: timestamp('timestamp').defaultNow(),
-    tokens: jsonb('tokens') // { input: number, output: number }
-});
+    tokens: jsonb('tokens'), // { input: number, output: number }
+    model: text('model'),
+    cost: doublePrecision('cost')
+}, (table) => [
+    index('run_id_idx').on(table.runId),
+    index('timestamp_idx').on(table.timestamp)
+]);
